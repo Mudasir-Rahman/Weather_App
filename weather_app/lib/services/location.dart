@@ -1,11 +1,9 @@
 import 'package:geolocator/geolocator.dart';
 
 class Location {
-  final double latitude;
-  final double longitude;
-
-  Location({required this.latitude, required this.longitude});
-
+  double? latitude;
+  double? longitude;
+  Location();
   Future<void> getLocationData() async {
     // check if location services are enabled
     bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
@@ -32,6 +30,8 @@ class Location {
       Position position = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.low,
       );
+      latitude = position.latitude;
+      longitude = position.longitude;
       print('✅ SUCCESS! Lat: ${position.latitude}, Lng: ${position.longitude}');
     } catch (e) {
       return Future.error('Error getting location: $e');
