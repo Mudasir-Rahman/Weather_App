@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:clima/utilities/constants.dart';
+import 'package:weather_app/utilities/constant.dart';
+
 
 class CityScreen extends StatefulWidget {
   @override
@@ -23,7 +24,7 @@ class _CityScreenState extends State<CityScreen> {
             children: <Widget>[
               Align(
                 alignment: Alignment.topLeft,
-                child: FlatButton(
+                child: ElevatedButton(
                   onPressed: () {},
                   child: Icon(
                     Icons.arrow_back_ios,
