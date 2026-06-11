@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:weather_app/screen/location_screen.dart';
 
 import 'package:weather_app/services/location.dart';
+import 'package:weather_app/services/networking.dart';
+
+const apiKey = '8efe7f33bacd5537f9a3bb39fb3fd637';
 
 class LoadingScreen extends StatefulWidget {
   @override
@@ -9,6 +13,8 @@ class LoadingScreen extends StatefulWidget {
 }
 
 class _LoadingScreenState extends State<LoadingScreen> {
+  double? latitude;
+  double? longitude;
   void initState() {
     super.initState();
     getLocationData();
@@ -17,29 +23,27 @@ class _LoadingScreenState extends State<LoadingScreen> {
   void getLocationData() async {
     Location location = Location();
     await location.getLocationData();
-    print(location.latitude);
-    print(location.longitude);
-  }
-
-  void getData() async {
-    Response response = await get(
-      Uri.parse(
-        'https://api.openweathermap.org/data/2.5/weather?q=Lahore&appid=4e1d287548d6d3cbdbfa9108754c6118&units=metric',
+    latitude = location.latitude;
+    longitude = location.longitude;
+    NetworkHelper networkHelper = NetworkHelper(
+      'https://api.openweathermap.org/data/2.5/weather?lat=$latitude&lon=$longitude&appid=$apiKey',
+    );
+    var weatherData = await networkHelper.getData();
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) {
+          return LocationScreen();
+        },
       ),
     );
-    print(response);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: ElevatedButton(
-          onPressed: () {
-            getLocationData();
-          },
-          child: Text('Get Location'),
-        ),
+        child: SpinKitDoubleBounce(color: Colors.white, size: 100.0),
       ),
     );
   }
