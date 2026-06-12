@@ -3,11 +3,33 @@ import 'package:flutter/material.dart';
 import 'package:weather_app/utilities/constant.dart';
 
 class LocationScreen extends StatefulWidget {
+  final locationWeather;
+  LocationScreen({required this.locationWeather});
   @override
   _LocationScreenState createState() => _LocationScreenState();
 }
 
 class _LocationScreenState extends State<LocationScreen> {
+  double? temperature;
+  int? condition;
+  String? cityName;
+  void initState() {
+    super.initState();
+    updateUI(widget.locationWeather);
+  }
+
+  updateUI(dynamic weatherData) {
+    if (weatherData == null) {
+      return;
+    }
+    temperature = weatherData['main']['temp'];
+    condition = weatherData['weather'][0]['id'];
+    cityName = weatherData['name'];
+    print(temperature);
+    print(condition);
+    print(cityName);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -50,8 +72,9 @@ class _LocationScreenState extends State<LocationScreen> {
                 padding: EdgeInsets.only(left: 15.0),
                 child: Row(
                   children: <Widget>[
-                    Text('32°', style: kTempTextStyle),
-                    Text('☀️', style: kConditionTextStyle),
+                    Text('$temperature°', style: kTempTextStyle),
+                    Text('$condition!', style: kConditionTextStyle),
+                    Text('$cityName', style: kMessageTextStyle),
                   ],
                 ),
               ),
